@@ -1,7 +1,7 @@
 {
     "name": "maltbop",
     "desktopName": "maltbop",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "private": true,
     "description": "Maltbop is a custom Discord desktop client powered by MaltCord",
     "keywords": [],
@@ -82,7 +82,7 @@
             "appimage": "1.0.3"
         },
         "linux": {
-            "icon": "build/icon.png",
+            "icon": "build/icons",
             "category": "Network",
             "maintainer": "maltsoup",
             "target": [
