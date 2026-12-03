@@ -15,6 +15,7 @@ import { STATIC_DIR } from "shared/paths";
 import { DATA_DIR } from "./constants";
 import { AppEvents } from "./events";
 import { mainWin } from "./mainWindow";
+import { Settings } from "./settings";
 import { fileExistsAsync } from "./utils/fileExists";
 import { handle } from "./utils/ipcWrappers";
 
@@ -44,6 +45,24 @@ const DEFAULT_ASSETS: Record<UserAssetType, string> = {
     trayDeafened: "tray/deafened.png"
 };
 
+const DISCORD_ASSETS: Partial<Record<UserAssetType, string>> = {
+    tray:
+        process.platform === "darwin"
+            ? "tray/trayTemplate-discord.png"
+            : process.platform === "win32"
+              ? "icon-discord.ico"
+              : "tray/tray-discord.png",
+    trayUnread: "tray/trayUnread-discord.png",
+    traySpeaking: "tray/speaking-discord.png",
+    trayIdle: "tray/idle-discord.png",
+    trayMuted: "tray/muted-discord.png",
+    trayDeafened: "tray/deafened-discord.png"
+};
+
+function getDefaultAsset(asset: UserAssetType) {
+    return (Settings.store.discordIcon && DISCORD_ASSETS[asset]) || DEFAULT_ASSETS[asset];
+}
+
 const UserAssetFolder = join(DATA_DIR, "userAssets");
 
 export async function resolveAssetPath(asset: UserAssetType) {
@@ -56,13 +75,12 @@ export async function resolveAssetPath(asset: UserAssetType) {
         return assetPath;
     }
 
-    return join(STATIC_DIR, DEFAULT_ASSETS[asset]);
+    return join(STATIC_DIR, getDefaultAsset(asset));
 }
 
 export async function handleVesktopAssetsProtocol(path: string) {
-    const asset = path.slice(1);
+    const asset = path.slice(1) as UserAssetType;
 
-    // @ts-expect-error dumb types
     if (!CUSTOMIZABLE_ASSETS.includes(asset)) {
         return new Response(null, { status: 404 });
     }
@@ -72,7 +90,7 @@ export async function handleVesktopAssetsProtocol(path: string) {
         if (res.ok) return res;
     } catch {}
 
-    return net.fetch(pathToFileURL(join(STATIC_DIR, DEFAULT_ASSETS[asset])).href);
+    return net.fetch(pathToFileURL(join(STATIC_DIR, getDefaultAsset(asset))).href);
 }
 
 handle(IpcEvents.CHOOSE_USER_ASSET, async (_event, asset: UserAssetType, value?: null) => {

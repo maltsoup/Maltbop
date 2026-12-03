@@ -22,6 +22,8 @@ export const DefaultMaltbopSettings: Settings = {
     splashPixelated: false,
     tray: true,
     minimizeToTray: true,
+    discordIcon: false,
+    spoofDesktop: false,
     clickTrayToShowHide: false,
     disableMinSize: false,
     disableSmoothScroll: false,

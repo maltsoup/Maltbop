@@ -60,6 +60,12 @@ const SettingsOptions: Record<string, Array<BooleanSetting | SettingsComponent>>
     ],
     "User Interface": [
         {
+            key: "discordIcon",
+            title: "Use Discord Icon",
+            description:
+                "Use the Discord logo for the app, taskbar, and tray icon instead of the Maltbop cog. Requires a full restart."
+        },
+        {
             key: "nativeTitleBar",
             title: "Native Titlebar",
             description: "Enable the system titlebar in addition to Discord's custom one. Requires a full restart."
@@ -107,6 +113,12 @@ const SettingsOptions: Record<string, Array<BooleanSetting | SettingsComponent>>
         UserAssetsButton
     ],
     Behaviour: [
+        {
+            key: "spoofDesktop",
+            title: "Spoof as Discord Desktop",
+            description:
+                "Make Discord treat Maltbop as the official desktop client. This enables quests and playtime badge progression that Discord blocks for web clients. Requires a full restart."
+        },
         {
             key: "tray",
             title: "Tray Icon",

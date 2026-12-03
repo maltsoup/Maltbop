@@ -16,6 +16,8 @@ export interface Settings {
         | "disable_non_proxied_udp";
     tray: boolean;
     minimizeToTray: boolean;
+    discordIcon: boolean;
+    spoofDesktop: boolean;
     autoStartMinimized: boolean;
     middleClickAutoscroll: boolean;
     openLinksWithElectron: boolean;

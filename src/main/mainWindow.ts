@@ -19,7 +19,6 @@ import {
     session
 } from "electron";
 import { IpcCommands, IpcEvents } from "shared/IpcEvents";
-import { STATIC_DIR } from "shared/paths";
 import { debounce } from "shared/utils/debounce";
 import { isTruthy } from "shared/utils/guards";
 import { once } from "shared/utils/once";
@@ -27,6 +26,7 @@ import type { SettingsStore } from "shared/utils/SettingsStore";
 
 import { createAboutWindow } from "./about";
 import { destroyAppBadge } from "./appBadge";
+import { getAppIconOptions } from "./appIcon";
 import { CommandLine } from "./cli";
 import {
     BrowserUserAgent,
@@ -385,11 +385,7 @@ function buildBrowserWindowOptions(): BrowserWindowConstructorOptions {
     const options: BrowserWindowConstructorOptions = {
         show: !Settings.store.enableSplashScreen && !CommandLine.values["start-minimized"],
         backgroundColor,
-        ...(process.platform === "win32"
-            ? { icon: join(STATIC_DIR, "icon.ico") }
-            : process.platform === "linux"
-              ? { icon: join(STATIC_DIR, "icon.png") }
-              : {}),
+        ...getAppIconOptions(),
         webPreferences: {
             nodeIntegration: false,
             sandbox: true,

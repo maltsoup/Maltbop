@@ -4,11 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { join } from "path";
-
 import { BrowserWindow } from "electron";
-import { STATIC_DIR } from "shared/paths";
 
+import { getAppIconOptions } from "./appIcon";
 import { State } from "./settings";
 import { makeLinksOpenExternally } from "./utils/makeLinksOpenExternally";
 import { loadView } from "./vesktopStatic";
@@ -24,11 +22,7 @@ export function createArgumentsWindow() {
     argumentsWindow = new BrowserWindow({
         center: true,
         autoHideMenuBar: true,
-        ...(process.platform === "win32"
-            ? { icon: join(STATIC_DIR, "icon.ico") }
-            : process.platform === "linux"
-              ? { icon: join(STATIC_DIR, "icon.png") }
-              : {}),
+        ...getAppIconOptions(),
         height: 480,
         width: 540,
         minHeight: 320,

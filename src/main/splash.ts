@@ -8,8 +8,8 @@ import { join } from "path";
 
 import { BrowserWindow } from "electron";
 import { SplashProps } from "shared/browserWinProperties";
-import { STATIC_DIR } from "shared/paths";
 
+import { getAppIconOptions } from "./appIcon";
 import { DATA_DIR } from "./constants";
 import { Settings } from "./settings";
 import { fileExistsAsync } from "./utils/fileExists";
@@ -35,11 +35,7 @@ function sendToSplash(channel: string, payload: unknown) {
 export async function createSplashWindow(startMinimized = false) {
     splash = new BrowserWindow({
         ...SplashProps,
-        ...(process.platform === "win32"
-            ? { icon: join(STATIC_DIR, "icon.ico") }
-            : process.platform === "linux"
-              ? { icon: join(STATIC_DIR, "icon.png") }
-              : {}),
+        ...getAppIconOptions(),
         show: !startMinimized,
         webPreferences: {
             preload: join(__dirname, "splashPreload.js")

@@ -9,9 +9,9 @@ import { join } from "path";
 import { app, BrowserWindow, ipcMain } from "electron";
 import { autoUpdater, UpdateInfo } from "electron-updater";
 import { IpcEvents, UpdaterIpcEvents } from "shared/IpcEvents";
-import { STATIC_DIR } from "shared/paths";
 import { Millis } from "shared/utils/millis";
 
+import { getAppIconOptions } from "./appIcon";
 import { PORTABLE } from "./constants";
 import { State } from "./settings";
 import { handle } from "./utils/ipcWrappers";
@@ -55,11 +55,7 @@ function openUpdater(update: UpdateInfo) {
     updaterWindow = new BrowserWindow({
         title: "Maltbop Updater",
         autoHideMenuBar: true,
-        ...(process.platform === "win32"
-            ? { icon: join(STATIC_DIR, "icon.ico") }
-            : process.platform === "linux"
-              ? { icon: join(STATIC_DIR, "icon.png") }
-              : {}),
+        ...getAppIconOptions(),
         webPreferences: {
             preload: join(__dirname, "updaterPreload.js")
         },
