@@ -48,7 +48,7 @@ const DEFAULT_ASSETS: Record<UserAssetType, string> = {
 const DISCORD_ASSETS: Partial<Record<UserAssetType, string>> = {
     tray:
         process.platform === "darwin"
-            ? "tray/trayTemplate-discord.png"
+            ? "tray/tray-discordTemplate.png"
             : process.platform === "win32"
               ? "icon-discord.ico"
               : "tray/tray-discord.png",
