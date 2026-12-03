@@ -572,7 +572,7 @@ export async function createWindows() {
 
     try {
         addSplashLog();
-        await ensureVencordFiles();
+        await ensureVencordFiles(() => updateSplashMessage("Updating MaltCord..."));
         runVencordMain();
 
         addSplashLog();
